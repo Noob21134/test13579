@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trắc Nghiệm Kinh Tế Vĩ Mô</title>
+    <!-- Google Fonts for Modern Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="background-animation">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+    
+    <div class="container glassmorphism">
+        <header>
+            <h1>Kinh Tế Vĩ Mô</h1>
+            <p>Ôn tập công thức nhanh - Vòng <span id="round-number">1</span></p>
+        </header>
+
+        <main id="app-content">
+            <!-- Màn hình chào mừng -->
+            <div id="start-screen" class="screen active">
+                <h2>Sẵn sàng để bắt đầu?</h2>
+                <p>Mỗi vòng bạn sẽ trả lời 20 câu hỏi. Hệ thống đảm bảo các câu hỏi không lặp lại trong ít nhất 5 vòng liên tiếp.</p>
+                <button id="start-btn" class="primary-btn">Bắt Đầu Làm Bài</button>
+            </div>
+
+            <!-- Màn hình câu hỏi -->
+            <div id="quiz-screen" class="screen">
+                <div class="progress-bar">
+                    <div class="progress" id="progress"></div>
+                </div>
+                <div class="question-header">
+                    <span id="question-counter">Câu 1/20</span>
+                    <span id="score">Điểm: 0</span>
+                </div>
+                
+                <div class="question-container">
+                    <h3 id="question-text">Đang tải câu hỏi...</h3>
+                </div>
+
+                <div class="options-container" id="options">
+                    <!-- Các lựa chọn sẽ được render bằng JS -->
+                </div>
+                
+                <div class="navigation-controls">
+                    <button id="next-btn" class="primary-btn hidden">Câu Tiếp Theo</button>
+                </div>
+            </div>
+
+            <!-- Màn hình kết quả -->
+            <div id="result-screen" class="screen">
+                <h2>Hoàn Thành Vòng Chơi!</h2>
+                <div class="score-display">
+                    <span id="final-score" class="big-score">0/20</span>
+                </div>
+                <p id="result-message">Tuyệt vời! Bạn đang ghi nhớ rất tốt.</p>
+                <p class="stats-info">Tổng số câu đã làm trong toàn bộ các vòng: <span id="total-answered">0</span>/100</p>
+                <button id="again-btn" class="primary-btn">Chơi Lại (Vòng Mới)</button>
+            </div>
+        </main>
+    </div>
+
+    <!-- Nạp dữ liệu câu hỏi trước, rồi nạp logic -->
+    <script src="questions.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
